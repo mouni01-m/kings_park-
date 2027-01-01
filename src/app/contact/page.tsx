@@ -2,11 +2,8 @@ import { InnerPage } from "@/components/inner-page";
 import Link from "next/link";
 import { SchoolContactHero } from "@/components/school-contact-hero";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
-export const metadata = {
-  title: "Contact our school",
-  description:
-    "Call, email or plan a visit to King’s Park Nursery and Primary School in Ulaganathapuram.",
-};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "Contact King's Park School | Ennore, Chennai", description: "Contact King's Park Nursery and Primary School in Ulaganathapuram, Ennore. Find the address, office hours, phone, email and visit information.", path: "/contact" });
 export default function Page() {
   return (
     <InnerPage hero={<SchoolContactHero page="contact" />}>

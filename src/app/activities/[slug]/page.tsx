@@ -7,6 +7,7 @@ import {
   getActivityCategory,
   getActivityGallery,
 } from "@/lib/activity-galleries";
+import { pageMetadata } from "@/lib/seo";
 
 export default function ActivityPage({
   params,
@@ -64,12 +65,5 @@ export async function generateMetadata({
 }) {
   const item = getActivityCategory((await params).slug);
   if (!item) notFound();
-  return {
-    title: item.title,
-    description:
-      item.description +
-      " View the " +
-      item.title +
-      " photographs from King's Park, Ennore.",
-  };
+  return pageMetadata({ title: `${item.title} at King's Park | Ennore, Chennai`, description: `${item.description} View photographs from this King's Park Nursery and Primary School celebration in Ennore, Chennai.`, path: `/activities/${item.slug}` });
 }

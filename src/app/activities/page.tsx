@@ -3,16 +3,14 @@ import { ArrowDown, Trophy } from "lucide-react";
 import { PageHero, HeroVideo } from "@/components/hero";
 import styles from "./activities.module.css";
 import "./photos.css";
-export const metadata = {
-  title: "ECA & CCA in Ennore",
-  description:
-    "Explore karate, yoga, language lessons and school celebrations at King's Park in Chennai.",
-};
 import { Suspense } from "react";
 import { ActivityPhotoGallery } from "@/components/activity-photo-gallery";
 import { InnerPage } from "@/components/inner-page";
 import { getAllActivitiesPhotos } from "@/lib/all-activities-gallery";
 import { VideoShowcase } from "@/components/videos/VideoShowcase";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({ title: "School Activities & Student Development | King's Park", description: "Explore yoga, silambam, karate, language learning and school celebrations at King's Park Nursery and Primary School in Ennore, Chennai.", path: "/activities" });
 
 export default function Page() {
   return (

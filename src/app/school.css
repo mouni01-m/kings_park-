@@ -932,6 +932,31 @@ main.beyond-academics-page .section.celebrations {
 .admissions-page .admission-enquiry-intro {
   grid-area: details;
 }
+.admission-faq {
+  padding-block: clamp(42px, 7vw, 84px);
+}
+.admission-faq h2 {
+  color: var(--burgundy);
+}
+.admission-faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 850px;
+}
+.admission-faq-list details {
+  padding: 18px 20px;
+  border: 1px solid #d9c9a8;
+  border-radius: 14px;
+  background: #fffdf8;
+}
+.admission-faq-list summary {
+  color: var(--burgundy);
+  cursor: pointer;
+  font-weight: 800;
+}
+.admission-faq-list p {
+  margin: 12px 0 0;
+}
 @media (max-width: 900px) {
   .admissions-page .admission-enquiry-layout {
     grid-template-areas: "film" "form" "details";

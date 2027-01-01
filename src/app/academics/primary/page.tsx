@@ -5,16 +5,13 @@ import { InnerPage } from "@/components/inner-page";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 import { Film } from "@/components/motion";
 import styles from "../admission.module.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Primary education",
-  description:
-    "Reading, writing and everyday mathematics give primary pupils the tools to explore the world around them.",
-};
+export const metadata = pageMetadata({ title: "Primary School in Ennore, Chennai | King's Park", description: "Explore primary learning at King's Park in Ennore, Chennai, where reading, writing, mathematics and activities build strong foundations through Class V.", path: "/academics/primary" });
 export default function Page() {
   return (
     <InnerPage
-      hero={<AcademicHero stage="primary" description={metadata.description} />}
+      hero={<AcademicHero stage="primary" description="Explore primary learning at King's Park in Ennore, Chennai, where reading, writing, mathematics and activities build strong foundations through Class V." />}
     >
       <section id="learning" className="container chapter duo">
         <Film {...footage("study")} />

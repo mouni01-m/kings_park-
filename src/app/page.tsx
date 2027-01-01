@@ -16,6 +16,9 @@ import { Programmes } from "@/components/programmes";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 import { PageMain } from "@/components/motion";
 import { VideoShowcase } from "@/components/videos/VideoShowcase";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({ title: "King's Park Nursery & Primary School | Ennore, Chennai", description: "King's Park Nursery and Primary School in Ennore, Chennai, welcomes children from Nursery through Class V. Explore learning, activities and admissions.", path: "/" });
 
 export default function Home() {
   return (

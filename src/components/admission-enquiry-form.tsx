@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { MessageCircle, Send } from "lucide-react";
 
 type EnquiryDetails = {
@@ -49,6 +49,7 @@ export function AdmissionEnquiryForm({
     message: string;
   } | null>(null);
   const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
+  const submissionRef = useRef<{ id: string; submittedAt: string } | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,6 +69,10 @@ export function AdmissionEnquiryForm({
     setSubmitting(true);
     setStatus(null);
     setWhatsAppUrl(null);
+    submissionRef.current ??= {
+      id: crypto.randomUUID(),
+      submittedAt: new Date().toISOString(),
+    };
 
     try {
       const response = await fetch("/api/admission-enquiry", {
@@ -79,7 +84,14 @@ export function AdmissionEnquiryForm({
             : contact
               ? "contact"
               : "admission",
-          ...details,
+          applicantName: details.applicantName,
+          parentName: details.parentName,
+          email: details.email,
+          mobile: details.mobile,
+          grade: details.grade,
+          ...(!programme ? { message: details.message } : {}),
+          submissionId: submissionRef.current.id,
+          submittedAt: submissionRef.current.submittedAt,
           ...(programme && {
             birthDate: formData.get("birthDate"),
             gender: formData.get("gender"),
@@ -102,6 +114,7 @@ export function AdmissionEnquiryForm({
         type: "success",
         message: result.message || "Your enquiry has been sent to the school.",
       });
+      submissionRef.current = null;
       form.reset();
     } catch (error) {
       if (!programme) setWhatsAppUrl(createWhatsAppUrl(details, contact));
@@ -135,6 +148,7 @@ export function AdmissionEnquiryForm({
         onChange={() => {
           setStatus(null);
           setWhatsAppUrl(null);
+          submissionRef.current = null;
         }}
         className="admission-form"
         onSubmit={handleSubmit}
@@ -207,15 +221,15 @@ export function AdmissionEnquiryForm({
             />
           </label>
           <label>
-            {programme ? "Contact number" : "Mobile number (optional)"}
+            Mobile number <span aria-hidden="true">*</span>
             <input
               name="mobile"
-              required={!!programme}
+              required
               type="tel"
-              pattern="(?:[+]91[ ]?)?[6-9][0-9]{9}"
+              pattern="\s*(?:[+]91[ ()-]?)?[6-9](?:[ ()-]?[0-9]){9}\s*"
               title="Enter a 10-digit Indian mobile number, optionally starting with +91"
               autoComplete="tel"
-              maxLength={20}
+              maxLength={24}
             />
           </label>
           {programme ? (

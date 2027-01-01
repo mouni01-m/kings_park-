@@ -11,12 +11,9 @@ import { Film, PageMain } from "@/components/motion";
 import { SchoolFigures } from "./school-figures";
 import styles from "./about.module.css";
 import { VideoShowcase } from "@/components/videos/VideoShowcase";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Meet the founders and teachers of King's Park Nursery and Primary School, serving families in Ennore, Chennai since 2004.",
-};
+export const metadata: Metadata = pageMetadata({ title: "About King's Park School | Vision & Learning in Ennore", description: "Learn about King's Park Nursery and Primary School, its founders and learning community in Ennore, Chennai, established in 2004.", path: "/about" });
 
 export default function Page() {
   return (

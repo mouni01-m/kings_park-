@@ -1,11 +1,8 @@
 ﻿import { InnerPage } from "@/components/inner-page";
 import Link from "next/link";
 import Image from "next/image";
-export const metadata = {
-  title: "Parent corner",
-  description:
-    "Find school office hours, admission guidance and ways to stay connected with your child’s class.",
-};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "Parent Information & School Resources | King's Park", description: "Find family information, school office hours and admission guidance for King's Park Nursery and Primary School in Ennore, Chennai.", path: "/parent-corner" });
 export default function Page() {
   return (
     <InnerPage

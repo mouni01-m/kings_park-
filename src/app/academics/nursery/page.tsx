@@ -5,16 +5,13 @@ import { InnerPage } from "@/components/inner-page";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 import { Film } from "@/components/motion";
 import styles from "../admission.module.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Nursery education",
-  description:
-    "Stories, songs and play help young children settle into school and make their first friends.",
-};
+export const metadata = pageMetadata({ title: "Nursery School in Ennore, Chennai | King's Park", description: "Discover nursery learning at King's Park in Ennore, Chennai, where stories, songs and play help young children explore and settle into school.", path: "/academics/nursery" });
 export default function Page() {
   return (
     <InnerPage
-      hero={<AcademicHero stage="nursery" description={metadata.description} />}
+      hero={<AcademicHero stage="nursery" description="Discover nursery learning at King's Park in Ennore, Chennai, where stories, songs and play help young children explore and settle into school." />}
     >
       <section id="learning" className="container chapter duo">
         <Film {...footage("play")} />

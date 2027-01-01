@@ -4,11 +4,8 @@ import { Suspense } from "react";
 import { ActivityGallerySection } from "@/components/activity-gallery-section";
 import { ActivityPhotoGallery } from "@/components/activity-photo-gallery";
 import { getSchoolGalleryPhotos } from "@/lib/school-gallery-photos";
-export const metadata = {
-  title: "Photo gallery",
-  description:
-    "Explore photographs of school celebrations, student projects and activities in Ennore.",
-};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "King's Park School Gallery | Campus & Activities", description: "Browse photographs of King's Park school celebrations, student projects, classroom learning and activities in Ennore, Chennai.", path: "/gallery" });
 export default function Page() {
   return (
     <InnerPage

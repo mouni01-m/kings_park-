@@ -1,8 +1,5 @@
-export const metadata = {
-  title: "School life in Ennore",
-  description:
-    "Visit the King's Park photo gallery of student art, classroom projects and Children's Day celebrations.",
-};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "Student Life at King's Park School, Ennore", description: "See student art, classroom projects, celebrations and everyday moments from life at King's Park Nursery and Primary School in Ennore.", path: "/school-life" });
 import { Suspense } from "react";
 import { ActivityPhotoGallery } from "@/components/activity-photo-gallery";
 import { InnerPage } from "@/components/inner-page";

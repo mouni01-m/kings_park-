@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   ClipboardList,
@@ -68,7 +68,7 @@ export function AdmissionAssistanceOptions() {
     message: string;
     whatsAppUrl: string;
   } | null>(null);
-
+  const submissionRef = useRef<{ id: string; submittedAt: string } | null>(null);
   async function submitRequest(
     event: FormEvent<HTMLFormElement>,
     kind: RequestKind,
@@ -87,6 +87,10 @@ export function AdmissionAssistanceOptions() {
 
     setSubmitting(true);
     setStatus(null);
+    submissionRef.current ??= {
+      id: crypto.randomUUID(),
+      submittedAt: new Date().toISOString(),
+    };
 
     try {
       const response = await fetch("/api/admission-enquiry", {
@@ -95,6 +99,8 @@ export function AdmissionAssistanceOptions() {
         body: JSON.stringify({
           requestType: kind,
           ...details,
+          submissionId: submissionRef.current.id,
+          submittedAt: submissionRef.current.submittedAt,
           website: formData.get("website"),
         }),
       });
@@ -113,6 +119,7 @@ export function AdmissionAssistanceOptions() {
         message: result.message || "Your request has been sent to the school.",
         whatsAppUrl,
       });
+      submissionRef.current = null;
       form.reset();
     } catch (error) {
       setStatus({
@@ -164,6 +171,7 @@ export function AdmissionAssistanceOptions() {
                   onClick={() => {
                     setActiveRequest(activeRequest === kind ? null : kind);
                     setStatus(null);
+                    submissionRef.current = null;
                   }}
                 >
                   {button}
@@ -185,20 +193,29 @@ export function AdmissionAssistanceOptions() {
                       />
                     </label>
                     <label>
-                      Contact number
+                      Mobile number <span aria-hidden="true">*</span>
                       <input
                         name="contactNumber"
                         type="tel"
                         autoComplete="tel"
                         required
-                        minLength={7}
-                        maxLength={20}
+                        pattern="\s*(?:[+]91[ ()-]?)?[6-9](?:[ ()-]?[0-9]){9}\s*"
+                        title="Enter a 10-digit Indian mobile number, optionally starting with +91"
+                        maxLength={24}
                       />
                     </label>
                     <label>
                       Preferred {kind === "school-tour" ? "visit" : "meeting"}{" "}
                       date
-                      <input name="preferredDate" type="date" required />
+                      <input
+                        name="preferredDate"
+                        type="date"
+                        onFocus={(event) => {
+                          const today = new Date();
+                          event.currentTarget.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+                        }}
+                        required
+                      />
                     </label>
                     <label className="admission-honeypot" aria-hidden="true">
                       Leave this field empty

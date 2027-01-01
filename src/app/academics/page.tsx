@@ -4,11 +4,8 @@ import { InnerPage } from "@/components/inner-page";
 import { Programmes } from "@/components/programmes";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 import { Film } from "@/components/motion";
-export const metadata = {
-  title: "Academic programmes",
-  description:
-    "Explore play-based nursery learning and primary education at King’s Park in Ennore, Chennai.",
-};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "Nursery & Primary Education in Ennore | King's Park", description: "Explore nursery and primary learning at King's Park in Ennore, Chennai, with programmes from early years through Class V.", path: "/academics" });
 export default function Page() {
   return (
     <InnerPage hero={<AcademicHero />}>
